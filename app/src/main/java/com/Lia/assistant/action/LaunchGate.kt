@@ -1,5 +1,6 @@
 package com.Lia.assistant.action
 
+import android.accessibilityservice.AccessibilityService
 import android.app.ActivityManager
 import android.content.ActivityNotFoundException
 import android.content.Context
@@ -19,9 +20,10 @@ object LaunchGate {
         return info.importance <= ActivityManager.RunningAppProcessInfo.IMPORTANCE_FOREGROUND
     }
 
-    /** The overlay permission (direct build only) exempts an app from the restriction. */
+    /** Overlay permission or an accessibility service (direct build only) lifts the restriction. */
     fun start(context: Context, intent: Intent): Outcome {
-        if (!appVisible() && !Settings.canDrawOverlays(context)) return Outcome.BLOCKED_IN_BACKGROUND
+        val exempt = context is AccessibilityService || Settings.canDrawOverlays(context)
+        if (!exempt && !appVisible()) return Outcome.BLOCKED_IN_BACKGROUND
         return try {
             context.startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
             Outcome.STARTED

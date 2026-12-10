@@ -64,6 +64,8 @@ object VoiceSessionManager {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     // All socket callbacks are handled here, one at a time and in order.
     private val session = Dispatchers.IO.limitedParallelism(1)
+    // Never cancelled: audio must be released even if another stop follows at once.
+    private val cleanup = CoroutineScope(Dispatchers.IO)
     private val connectMutex = Mutex()
     private val lock = Any()
 
@@ -343,7 +345,7 @@ object VoiceSessionManager {
         val old = audio
         audio = null
         // Releasing joins audio threads, so keep it off the caller (often the main thread).
-        scope.launch { old?.release() }
+        cleanup.launch { old?.release() }
         speaking = false
         EchoGuard.reset()
         memory.clear()
