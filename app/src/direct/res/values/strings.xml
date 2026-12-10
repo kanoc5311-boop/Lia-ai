@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="accessibility_description">Lets Lia read the text on your screen, tap, type and scroll when you ask by voice. Screen text that Lia reads is sent to Google Gemini to answer your request. You can turn this off at any time.</string>
+</resources>
