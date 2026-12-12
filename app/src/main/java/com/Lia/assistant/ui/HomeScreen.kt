@@ -26,7 +26,6 @@ fun HomeScreen() {
     var showSettings by remember { mutableStateOf(false) }
 val orbState by VoiceSessionManager.state.collectAsState()
 val amplitude by VoiceSessionManager.amplitude.collectAsState()
-val amplitude by VoiceSessionManager.amplitude.collectAsState()	
     BackHandler(enabled = showSettings) {
         showSettings = false
     }
