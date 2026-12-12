@@ -1,5 +1,6 @@
 package com.Lia.assistant.ui
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.animation.core.*
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -23,6 +24,21 @@ import androidx.compose.ui.unit.sp
 fun HomeScreen() {
     var message by remember { mutableStateOf("") }
     var selectedTab by remember { mutableStateOf("Lia") }
+    var showSettings by remember { mutableStateOf(false) }
+
+    BackHandler(enabled = showSettings) {
+        showSettings = false
+    }
+
+    if (showSettings) {
+        Column(Modifier.fillMaxSize().background(Color(0xFF050B20))) {
+            TextButton(onClick = { showSettings = false }) {
+                Text("← Back to Lia", color = Color(0xFF00D9FF))
+            }
+            TestScreen()
+        }
+        return
+    }
 
     val infinite = rememberInfiniteTransition(label = "orb")
     val pulse by infinite.animateFloat(
@@ -55,7 +71,9 @@ fun HomeScreen() {
                     Text("Namaste, Babu", color = Color.White, fontSize = 23.sp)
                     Text("LIA AI • YOUR COMPANION", color = cyan, fontSize = 11.sp)
                 }
-                Icon(Icons.Default.Settings, null, tint = Color.White, modifier = Modifier.size(28.dp))
+                IconButton(onClick = { showSettings = true }) {
+                    Icon(Icons.Default.Settings, null, tint = Color.White, modifier = Modifier.size(28.dp))
+                }
             }
 
             Spacer(Modifier.height(22.dp))
@@ -157,7 +175,12 @@ fun HomeScreen() {
                 listOf("Lia", "Priority", "Connect", "Settings").forEach { tab ->
                     NavigationBarItem(
                         selected = selectedTab == tab,
-                        onClick = { selectedTab = tab },
+                        onClick = {
+                            selectedTab = tab
+                            if (tab == "Settings" || tab == "Connect") {
+                                showSettings = true
+                            }
+                        },
                         icon = {
                             Icon(
                                 when (tab) {
