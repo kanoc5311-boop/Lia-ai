@@ -1,5 +1,5 @@
 package com.Lia.assistant.ui
-
+import com.Lia.assistant.voice.VoiceSessionManager
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.core.*
 import androidx.compose.foundation.background
@@ -19,13 +19,14 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-
 @Composable
 fun HomeScreen() {
     var message by remember { mutableStateOf("") }
     var selectedTab by remember { mutableStateOf("Lia") }
     var showSettings by remember { mutableStateOf(false) }
-
+val orbState by VoiceSessionManager.state.collectAsState()
+val amplitude by VoiceSessionManager.amplitude.collectAsState()
+val amplitude by VoiceSessionManager.amplitude.collectAsState()	
     BackHandler(enabled = showSettings) {
         showSettings = false
     }
